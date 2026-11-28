@@ -64,6 +64,9 @@ function main(): void {
   if (ENTRY.includes("\n") || ENTRY.includes("\r")) {
     throw new Error("entry must be a single line");
   }
+  if (ENTRY !== ENTRY.trim()) {
+    throw new Error("entry must not start or end with white space");
+  }
 
   mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
   writeFileSync(OUTPUT_PATH, ENTRY, "utf8");
